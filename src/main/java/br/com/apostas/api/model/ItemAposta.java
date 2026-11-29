@@ -1,42 +1,32 @@
 package br.com.apostas.api.model;
 
-import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.data.mongodb.core.mapping.DocumentReference;
+import org.springframework.data.mongodb.core.mapping.Field;
+import org.springframework.data.mongodb.core.mapping.FieldType;
 
 import java.math.BigDecimal;
 
 /**
- * Entidade que registra o palpite individual e congela a odd no bilhete (tabela 'item_aposta').
+ * Subdocumento embutido no bilhete ('aposta.itens') que registra o palpite e congela a odd.
  */
-@Entity
-@Table(name = "item_aposta")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class ItemAposta {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    // Chave primária do item
+    // Identificador do item (sequência 'item_aposta' da coleção 'contadores')
     private Integer coditem;
 
-    @Column(nullable = false, precision = 6, scale = 2)
+    @Field(targetType = FieldType.DECIMAL128)
     // Cotação contratada congelada na emissão
     private BigDecimal oddcadastrada;
 
-    @Column(nullable = false, length = 20)
     @Builder.Default
     private String resultado = "PENDENTE";
 
-    @ToString.Exclude
-    @EqualsAndHashCode.Exclude
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "codaposta", nullable = false)
-    // Bilhete de aposta pai (FK codaposta)
-    private Aposta aposta;
-
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "codopcao", nullable = false)
+    @DocumentReference
+    // Referência à opção escolhida (armazena apenas o _id)
     private OpcaoAposta opcao;
 }

@@ -1,15 +1,15 @@
 package br.com.apostas.api.model;
 
-import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.*;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 /**
- * Entidade de domínio mapeada para a tabela relacional 'competidor' (times e atletas).
+ * Documento de domínio mapeado para a coleção 'competidor' do MongoDB (times e atletas).
  */
-@Entity
-@Table(name = "competidor")
+@Document(collection = "competidor")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -17,16 +17,13 @@ import lombok.*;
 public class Competidor {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    // Chave primária do competidor
+    // Chave primária (_id) do competidor
     private Integer codcompetidor;
 
     @NotBlank(message = "O nome do competidor e obrigatorio")
-    @Column(nullable = false, length = 150)
     private String nome;
 
     @NotBlank(message = "O tipo e obrigatorio (TIME ou INDIVIDUAL)")
     @Pattern(regexp = "^(TIME|INDIVIDUAL)$", message = "O tipo deve ser TIME ou INDIVIDUAL")
-    @Column(nullable = false, length = 20)
     private String tipo;
 }

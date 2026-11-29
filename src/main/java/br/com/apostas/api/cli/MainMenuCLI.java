@@ -31,7 +31,7 @@ public class MainMenuCLI {
         int opcao = -1;
 
         System.out.println("================================================================================");
-        System.out.println("   SISTEMA DE APOSTAS ESPORTIVAS - CONSOLE CLI (SPRING BOOT 3 + DATA JPA)       ");
+        System.out.println("   SISTEMA DE APOSTAS ESPORTIVAS - CONSOLE CLI (SPRING BOOT 3 + MONGODB)        ");
         System.out.println("================================================================================");
 
         do {

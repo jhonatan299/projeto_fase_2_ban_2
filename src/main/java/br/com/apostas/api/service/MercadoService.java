@@ -1,12 +1,12 @@
 package br.com.apostas.api.service;
 
+import br.com.apostas.api.exception.RegistroNaoEncontradoException;
 import br.com.apostas.api.model.EventoEsportivo;
 import br.com.apostas.api.model.Mercado;
 import br.com.apostas.api.repository.MercadoRepository;
-import jakarta.persistence.EntityNotFoundException;
+import br.com.apostas.api.repository.OpcaoApostaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -18,7 +18,9 @@ import java.util.List;
 public class MercadoService {
 
     private final MercadoRepository mercadoRepository;
+    private final OpcaoApostaRepository opcaoRepository;
     private final EventoEsportivoService eventoService;
+    private final SequenciaService sequenciaService;
 
     public List<Mercado> listarTodos() {
         return mercadoRepository.findAll();
@@ -30,18 +32,17 @@ public class MercadoService {
 
     public Mercado buscarPorId(Integer id) {
         return mercadoRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Mercado com ID " + id + " nao encontrado."));
+                .orElseThrow(() -> new RegistroNaoEncontradoException("Mercado com ID " + id + " nao encontrado."));
     }
 
-    @Transactional
     public Mercado criar(Mercado mercado) {
         EventoEsportivo evento = eventoService.buscarPorId(mercado.getEvento().getCodevento());
         mercado.setEvento(evento);
         mercado.setStatus("ABERTO");
+        mercado.setCodmercado(sequenciaService.proximoId("mercado"));
         return mercadoRepository.save(mercado);
     }
 
-    @Transactional
     public Mercado atualizar(Integer id, Mercado dadosNovos) {
         Mercado existente = buscarPorId(id);
         EventoEsportivo evento = eventoService.buscarPorId(dadosNovos.getEvento().getCodevento());
@@ -57,9 +58,12 @@ public class MercadoService {
         return mercadoRepository.save(existente);
     }
 
-    @Transactional
     public void deletar(Integer id) {
         Mercado mercado = buscarPorId(id);
+        // O MongoDB não possui chaves estrangeiras: a integridade referencial é garantida pela aplicação
+        if (opcaoRepository.existsByMercadoCodmercado(id)) {
+            throw new IllegalStateException("Nao e possivel excluir o mercado '" + mercado.getTipo() + "' pois existem opcoes de aposta vinculadas a ele.");
+        }
         mercadoRepository.delete(mercado);
     }
 }

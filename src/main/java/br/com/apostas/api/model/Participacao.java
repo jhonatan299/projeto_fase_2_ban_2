@@ -1,32 +1,20 @@
 package br.com.apostas.api.model;
 
-import jakarta.persistence.*;
 import lombok.*;
 
 /**
- * Entidade associativa que resolve o relacionamento N:N entre Evento e Competidor.
+ * Visão da relação N:N entre Evento e Competidor.
+ * No MongoDB não existe coleção própria: os competidores ficam no array 'evento_esportivo.competidores'.
  */
-@Entity
-@Table(name = "participacao")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class Participacao {
 
-    @EmbeddedId
-    // Chave primária composta embutida (@EmbeddedId)
-    private ParticipacaoId id;
-
-    @ManyToOne(fetch = FetchType.EAGER)
-    @MapsId("codevento")
-    @JoinColumn(name = "codevento")
-    // Referência ao evento esportivo
+    // Evento esportivo que contém o competidor
     private EventoEsportivo evento;
 
-    @ManyToOne(fetch = FetchType.EAGER)
-    @MapsId("codcompetidor")
-    @JoinColumn(name = "codcompetidor")
-    // Referência ao competidor participante
+    // Competidor participante
     private Competidor competidor;
 }

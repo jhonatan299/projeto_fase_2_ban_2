@@ -6,29 +6,13 @@ spring:
   application:
     name: projeto_api_1
 
-  datasource:
-    url: jdbc:postgresql://localhost:5432/apostas_esportivas
-    username: postgres
-    password: 1234
-    driver-class-name: org.postgresql.Driver
-    hikari:
-      maximum-pool-size: 5
-      minimum-idle: 1
-      idle-timeout: 30000
+  # Conexao com o MongoDB (banco criado pelo script scripts/criar_banco_mongodb.js)
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/apostas_esportivas
+      auto-index-creation: false
 
-  jpa:
-    database-platform: org.hibernate.dialect.PostgreSQLDialect
-    hibernate:
-      ddl-auto: none
-    show-sql: false
-    properties:
-      hibernate:
-        format_sql: false
-        jdbc:
-          lob:
-            non_contextual_creation: true
-
-# Desativa todos os logs internos (Spring Boot, HikariCP, Hibernate) para tela limpa
+# Desativa todos os logs internos (Spring Boot, driver MongoDB) para tela limpa
 logging:
   level:
     root: OFF

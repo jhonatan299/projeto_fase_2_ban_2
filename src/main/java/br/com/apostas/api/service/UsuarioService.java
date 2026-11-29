@@ -1,11 +1,11 @@
 package br.com.apostas.api.service;
 
+import br.com.apostas.api.exception.RegistroNaoEncontradoException;
 import br.com.apostas.api.model.Usuario;
+import br.com.apostas.api.repository.ApostaRepository;
 import br.com.apostas.api.repository.UsuarioRepository;
-import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Set;
@@ -20,6 +20,8 @@ public class UsuarioService {
     private static final Set<String> STATUS_VALIDOS = Set.of("ATIVO", "BLOQUEADO", "INATIVO");
 
     private final UsuarioRepository usuarioRepository;
+    private final ApostaRepository apostaRepository;
+    private final SequenciaService sequenciaService;
 
     private void validarStatus(String status) {
         if (status == null || !STATUS_VALIDOS.contains(status.trim().toUpperCase())) {
@@ -33,10 +35,9 @@ public class UsuarioService {
 
     public Usuario buscarPorId(Integer id) {
         return usuarioRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Usuario com ID " + id + " nao encontrado."));
+                .orElseThrow(() -> new RegistroNaoEncontradoException("Usuario com ID " + id + " nao encontrado."));
     }
 
-    @Transactional
     // Valida duplicidade de e-mail e cadastra novo apostador com status ATIVO
     public Usuario criar(Usuario usuario) {
 
@@ -44,12 +45,12 @@ public class UsuarioService {
             throw new IllegalArgumentException("Ja existe um usuario cadastrado com este E-mail.");
         }
 
+        usuario.setCodusuario(sequenciaService.proximoId("usuario"));
         usuario.setStatus("ATIVO");
         usuario.setEmail(usuario.getEmail().toLowerCase().trim());
         return usuarioRepository.save(usuario);
     }
 
-    @Transactional
     // Atualiza os dados cadastrais do usuário com validações de unicidade
     public Usuario atualizar(Integer id, Usuario dadosNovos) {
         Usuario existente = buscarPorId(id);
@@ -73,9 +74,12 @@ public class UsuarioService {
         return usuarioRepository.save(existente);
     }
 
-    @Transactional
     public void deletar(Integer id) {
         Usuario existente = buscarPorId(id);
+        // O MongoDB não possui chaves estrangeiras: a integridade referencial é garantida pela aplicação
+        if (apostaRepository.existsByUsuarioCodusuario(id)) {
+            throw new IllegalStateException("Nao e possivel excluir o usuario '" + existente.getNome() + "' pois existem apostas vinculadas a ele.");
+        }
         usuarioRepository.delete(existente);
     }
 }

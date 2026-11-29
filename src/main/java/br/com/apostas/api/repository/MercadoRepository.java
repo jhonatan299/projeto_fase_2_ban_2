@@ -1,18 +1,23 @@
 package br.com.apostas.api.repository;
 
 import br.com.apostas.api.model.Mercado;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.mongodb.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
 /**
- * Repositório de dados Spring Data JPA para a entidade Mercado.
+ * Repositório Spring Data MongoDB para a coleção 'mercado'.
  */
 @Repository
-public interface MercadoRepository extends JpaRepository<Mercado, Integer> {
+public interface MercadoRepository extends MongoRepository<Mercado, Integer> {
 
+    @Query("{ 'evento': ?0 }")
     List<Mercado> findByEventoCodevento(Integer codevento);
+
+    @Query(value = "{ 'evento': ?0 }", exists = true)
+    boolean existsByEventoCodevento(Integer codevento);
 
     List<Mercado> findByStatusIgnoreCase(String status);
 }

@@ -1,16 +1,16 @@
 package br.com.apostas.api.repository;
 
 import br.com.apostas.api.model.Esporte;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
 /**
- * Repositório de dados Spring Data JPA para a entidade Esporte.
+ * Repositório Spring Data MongoDB para a coleção 'esporte'.
  */
 @Repository
-public interface EsporteRepository extends JpaRepository<Esporte, Integer> {
+public interface EsporteRepository extends MongoRepository<Esporte, Integer> {
 
     Optional<Esporte> findByNomeIgnoreCase(String nome);
 

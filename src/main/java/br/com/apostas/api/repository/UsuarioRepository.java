@@ -1,16 +1,16 @@
 package br.com.apostas.api.repository;
 
 import br.com.apostas.api.model.Usuario;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
 /**
- * Repositório de dados Spring Data JPA para a entidade Usuario.
+ * Repositório Spring Data MongoDB para a coleção 'usuario'.
  */
 @Repository
-public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
+public interface UsuarioRepository extends MongoRepository<Usuario, Integer> {
 
     Optional<Usuario> findByEmailIgnoreCase(String email);
 
