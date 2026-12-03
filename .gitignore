@@ -19,3 +19,6 @@ lib/
 
 # Documentation drafts
 *.docx
+
+# Documentos locais (nao versionados)
+documentacao/
