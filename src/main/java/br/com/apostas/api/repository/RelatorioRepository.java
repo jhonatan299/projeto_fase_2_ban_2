@@ -78,8 +78,13 @@ public class RelatorioRepository {
                 new Document("$unwind", "$mercado"),
                 lookup("evento_esportivo", "mercado.evento", "evento"),
                 new Document("$unwind", "$evento"),
-                new Document("$group", new Document("_id", "$evento.competicao")
-                        .append("apostas", new Document("$addToSet", "$_id"))
+                // 1º agrupamento: uma linha por (competição, aposta), para que uma aposta com
+                // vários itens na mesma competição não tenha o valor somado mais de uma vez
+                new Document("$group", new Document("_id", new Document("competicao", "$evento.competicao").append("aposta", "$_id"))
+                        .append("valor", new Document("$first", "$valor"))),
+                // 2º agrupamento: por competição, já com cada aposta contada uma única vez
+                new Document("$group", new Document("_id", "$_id.competicao")
+                        .append("total_apostas", new Document("$sum", 1))
                         .append("volume_total", new Document("$sum", "$valor"))
                         .append("ticket_medio", new Document("$avg", "$valor"))),
                 lookup("competicao", "_id", "comp"),
@@ -95,7 +100,7 @@ public class RelatorioRepository {
             r.put("codcompeticao", d.get("_id"));
             r.put("nome_competicao", d.get("comp", Document.class).get("nome"));
             r.put("nome_esporte", d.get("esp", Document.class).get("nome"));
-            r.put("total_apostas", d.getList("apostas", Object.class).size());
+            r.put("total_apostas", d.get("total_apostas"));
             r.put("volume_total", decimal(d.get("volume_total")));
             r.put("ticket_medio", arredondar(decimal(d.get("ticket_medio"))));
             linhas.add(r);
