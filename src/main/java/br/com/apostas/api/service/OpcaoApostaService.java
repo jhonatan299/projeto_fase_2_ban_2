@@ -11,9 +11,6 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.util.List;
 
-/**
- * Camada de serviço responsável pelas opções de palpites e cotações (odds).
- */
 @Service
 @RequiredArgsConstructor
 public class OpcaoApostaService {
@@ -64,7 +61,6 @@ public class OpcaoApostaService {
 
     public void deletar(Integer id) {
         OpcaoAposta opcao = buscarPorId(id);
-        // O MongoDB não possui chaves estrangeiras: a integridade referencial é garantida pela aplicação
         if (apostaRepository.existsByItemOpcao(id)) {
             throw new IllegalStateException("Nao e possivel excluir a opcao '" + opcao.getResultado() + "' pois existem apostas que a utilizam.");
         }

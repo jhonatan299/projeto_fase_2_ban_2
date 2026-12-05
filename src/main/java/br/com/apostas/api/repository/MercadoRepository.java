@@ -7,9 +7,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-/**
- * Repositório Spring Data MongoDB para a coleção 'mercado'.
- */
 @Repository
 public interface MercadoRepository extends MongoRepository<Mercado, Integer> {
 

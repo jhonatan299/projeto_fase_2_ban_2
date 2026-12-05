@@ -12,16 +12,12 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Interface de console para gerenciamento de eventos esportivos e partidas.
- */
 @Component
 @RequiredArgsConstructor
 public class EventoEsportivoCLI {
 
     private final EventoEsportivoService eventoService;
 
-    // Exibe as opções interativas no console e processa a entrada do usuário
     public void exibirMenu(Scanner scanner) {
         int opcao = -1;
         do {

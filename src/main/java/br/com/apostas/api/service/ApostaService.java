@@ -17,10 +17,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Camada de serviço responsável pelas regras de negócio de apostas.
- * Os itens ficam embutidos no documento da aposta, então cada gravação do bilhete é atômica.
- */
 @Service
 @RequiredArgsConstructor
 public class ApostaService {
@@ -43,7 +39,6 @@ public class ApostaService {
         return buscarPorId(codaposta).getItens();
     }
 
-    // Valida apostador, congela odds e grava bilhete + itens em um único documento (operação atômica)
     public Aposta efetuarAposta(ApostaRequestDTO dto) {
 
         Usuario usuario = usuarioService.buscarPorId(dto.getCodusuario());
@@ -84,7 +79,6 @@ public class ApostaService {
         return apostaRepository.save(novaAposta);
     }
 
-    // Processa a liquidação financeira da aposta (GANHA, PERDIDA ou CANCELADA)
     public Aposta liquidarAposta(Integer codaposta, LiquidarApostaDTO dto) {
         Aposta aposta = buscarPorId(codaposta);
         String novoStatus = dto.getStatus().toUpperCase();
@@ -108,7 +102,6 @@ public class ApostaService {
             aposta.setStatus("CANCELADA");
         }
 
-        // Status do bilhete e dos itens embutidos são atualizados em uma única gravação
         return apostaRepository.save(aposta);
     }
 

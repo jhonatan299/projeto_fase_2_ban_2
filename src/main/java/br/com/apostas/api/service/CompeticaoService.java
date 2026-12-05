@@ -10,9 +10,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-/**
- * Camada de serviço responsável pelas regras de negócio de competições esportivas.
- */
 @Service
 @RequiredArgsConstructor
 public class CompeticaoService {
@@ -56,7 +53,6 @@ public class CompeticaoService {
 
     public void deletar(Integer id) {
         Competicao competicao = buscarPorId(id);
-        // O MongoDB não possui chaves estrangeiras: a integridade referencial é garantida pela aplicação
         if (eventoRepository.existsByCompeticaoCodcompeticao(id)) {
             throw new IllegalStateException("Nao e possivel excluir a competicao '" + competicao.getNome() + "' pois existem eventos vinculados a ela.");
         }

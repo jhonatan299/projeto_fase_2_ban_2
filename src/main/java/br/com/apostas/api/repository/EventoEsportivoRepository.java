@@ -7,9 +7,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-/**
- * Repositório Spring Data MongoDB para a coleção 'evento_esportivo'.
- */
 @Repository
 public interface EventoEsportivoRepository extends MongoRepository<EventoEsportivo, Integer> {
 
@@ -22,7 +19,6 @@ public interface EventoEsportivoRepository extends MongoRepository<EventoEsporti
     boolean existsByCompeticaoCodcompeticao(Integer codcompeticao);
 
     @Query("{ 'competidores': ?0 }")
-    // Eventos cujo array 'competidores' contém o _id informado
     List<EventoEsportivo> findByCompetidor(Integer codcompetidor);
 
     @Query(value = "{ 'competidores': ?0 }", exists = true)

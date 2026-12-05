@@ -8,9 +8,6 @@ import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-/**
- * Documento de domínio mapeado para a coleção 'esporte' do MongoDB.
- */
 @Document(collection = "esporte")
 @Data
 @NoArgsConstructor
@@ -19,12 +16,10 @@ import org.springframework.data.mongodb.core.mapping.Document;
 public class Esporte {
 
     @Id
-    // Chave primária (_id) da modalidade esportiva
     private Integer codesporte;
 
     @NotBlank(message = "O nome do esporte e obrigatorio")
     @Size(min = 2, max = 100, message = "O nome deve ter entre 2 e 100 caracteres")
-    // Índice único criado pelo script do banco
     private String nome;
 
     @NotNull(message = "O numero maximo de competidores por evento e obrigatorio")

@@ -9,16 +9,12 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Interface de console para operações de CRUD de usuários apostadores.
- */
 @Component
 @RequiredArgsConstructor
 public class UsuarioCLI {
 
     private final UsuarioService usuarioService;
 
-    // Exibe as opções interativas no console e processa a entrada do usuário
     public void exibirMenu(Scanner scanner) {
         int opcao = -1;
         do {

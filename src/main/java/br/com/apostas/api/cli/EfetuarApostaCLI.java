@@ -21,9 +21,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Fluxo transacional interativo no console para realização e liquidação de apostas.
- */
 @Component
 @RequiredArgsConstructor
 public class EfetuarApostaCLI {
@@ -36,7 +33,6 @@ public class EfetuarApostaCLI {
     private final MercadoService mercadoService;
     private final UsuarioService usuarioService;
 
-    // Exibe as opções interativas no console e processa a entrada do usuário
     public void exibirMenu(Scanner scanner) {
         int opcao = -1;
         do {

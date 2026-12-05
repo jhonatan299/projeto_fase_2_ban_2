@@ -8,9 +8,6 @@ import lombok.Data;
 import java.math.BigDecimal;
 import java.util.List;
 
-/**
- * DTO de entrada para registrar uma aposta (usuário, valor e palpites).
- */
 @Data
 public class ApostaRequestDTO {
 

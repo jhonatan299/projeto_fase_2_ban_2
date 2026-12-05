@@ -14,9 +14,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Documento raiz que representa o bilhete de aposta emitido pelo usuário (coleção 'aposta').
- */
 @Document(collection = "aposta")
 @Data
 @NoArgsConstructor
@@ -25,7 +22,6 @@ import java.util.List;
 public class Aposta {
 
     @Id
-    // Chave primária (_id) do bilhete
     private Integer codaposta;
 
     @Builder.Default
@@ -44,10 +40,8 @@ public class Aposta {
 
     @NotNull(message = "O usuario e obrigatorio")
     @DocumentReference
-    // Apostador titular do bilhete (armazena apenas o _id do usuário)
     private Usuario usuario;
 
     @Builder.Default
-    // Palpites embutidos no próprio documento: bilhete e itens são gravados de forma atômica
     private List<ItemAposta> itens = new ArrayList<>();
 }

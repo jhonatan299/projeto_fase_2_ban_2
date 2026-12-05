@@ -9,16 +9,12 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Interface de console para gerenciamento das modalidades esportivas.
- */
 @Component
 @RequiredArgsConstructor
 public class EsporteCLI {
 
     private final EsporteService esporteService;
 
-    // Exibe as opções interativas no console e processa a entrada do usuário
     public void exibirMenu(Scanner scanner) {
         int opcao = -1;
         do {

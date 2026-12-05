@@ -7,9 +7,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-/**
- * Repositório Spring Data MongoDB para a coleção 'opcao_aposta'.
- */
 @Repository
 public interface OpcaoApostaRepository extends MongoRepository<OpcaoAposta, Integer> {
 

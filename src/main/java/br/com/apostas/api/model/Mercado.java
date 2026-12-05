@@ -8,9 +8,6 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.DocumentReference;
 
-/**
- * Documento de domínio mapeado para a coleção 'mercado' do MongoDB.
- */
 @Document(collection = "mercado")
 @Data
 @NoArgsConstructor
@@ -19,7 +16,6 @@ import org.springframework.data.mongodb.core.mapping.DocumentReference;
 public class Mercado {
 
     @Id
-    // Chave primária (_id) do mercado de palpites
     private Integer codmercado;
 
     @NotBlank(message = "O tipo do mercado e obrigatorio")
@@ -33,7 +29,6 @@ public class Mercado {
 
     @NotNull(message = "O evento esportivo e obrigatorio")
     @DocumentReference
-    // Referência ao evento esportivo correspondente (armazena apenas o _id)
     private EventoEsportivo evento;
 
     public boolean isAberto() {

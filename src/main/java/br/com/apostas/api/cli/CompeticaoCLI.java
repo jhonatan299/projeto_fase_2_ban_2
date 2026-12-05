@@ -11,16 +11,12 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Interface de console para gerenciamento de competições esportivas.
- */
 @Component
 @RequiredArgsConstructor
 public class CompeticaoCLI {
 
     private final CompeticaoService competicaoService;
 
-    // Exibe as opções interativas no console e processa a entrada do usuário
     public void exibirMenu(Scanner scanner) {
         int opcao = -1;
         do {

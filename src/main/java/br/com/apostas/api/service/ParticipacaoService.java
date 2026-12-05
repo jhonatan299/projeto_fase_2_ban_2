@@ -11,10 +11,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-/**
- * Camada de serviço responsável pela gestão de participações de competidores em partidas.
- * As participações ficam embutidas no array 'competidores' de cada documento de 'evento_esportivo'.
- */
 @Service
 @RequiredArgsConstructor
 public class ParticipacaoService {
@@ -61,7 +57,6 @@ public class ParticipacaoService {
             throw new IllegalArgumentException("Este evento ja atingiu o limite de " + max + " competidores para o esporte '" + nomeEsporte + "'.");
         }
 
-        // Adiciona o _id do competidor ao array embutido do evento
         evento.getCompetidores().add(competidor);
         eventoRepository.save(evento);
 

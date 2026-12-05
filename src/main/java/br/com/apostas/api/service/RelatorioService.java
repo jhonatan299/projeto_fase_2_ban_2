@@ -7,9 +7,6 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Camada de serviço responsável pela emissão dos relatórios estatísticos e analíticos.
- */
 @Service
 @RequiredArgsConstructor
 public class RelatorioService {

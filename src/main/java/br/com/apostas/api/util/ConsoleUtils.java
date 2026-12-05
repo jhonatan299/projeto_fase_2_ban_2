@@ -5,9 +5,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
-/**
- * Utilitário com métodos estáticos para leitura e validação de entradas no terminal.
- */
 public class ConsoleUtils {
 
     public static String lerTextoObrigatorio(Scanner scanner, String prompt) {

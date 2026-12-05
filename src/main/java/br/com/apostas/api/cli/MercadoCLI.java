@@ -10,16 +10,12 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Interface de console para gerenciamento dos mercados de apostas.
- */
 @Component
 @RequiredArgsConstructor
 public class MercadoCLI {
 
     private final MercadoService mercadoService;
 
-    // Exibe as opções interativas no console e processa a entrada do usuário
     public void exibirMenu(Scanner scanner) {
         int opcao = -1;
         do {

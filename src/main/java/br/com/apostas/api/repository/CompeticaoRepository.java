@@ -7,9 +7,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-/**
- * Repositório Spring Data MongoDB para a coleção 'competicao'.
- */
 @Repository
 public interface CompeticaoRepository extends MongoRepository<Competicao, Integer> {
 
@@ -17,6 +14,5 @@ public interface CompeticaoRepository extends MongoRepository<Competicao, Intege
     List<Competicao> findByEsporteCodesporte(Integer codesporte);
 
     @Query(value = "{ 'esporte': ?0 }", exists = true)
-    // Substitui a FK competicao.codesporte: verifica se o esporte ainda é referenciado
     boolean existsByEsporteCodesporte(Integer codesporte);
 }

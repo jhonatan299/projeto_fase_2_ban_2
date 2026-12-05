@@ -7,9 +7,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-/**
- * Repositório Spring Data MongoDB para a coleção 'aposta' (itens embutidos em 'itens').
- */
 @Repository
 public interface ApostaRepository extends MongoRepository<Aposta, Integer> {
 
@@ -20,7 +17,6 @@ public interface ApostaRepository extends MongoRepository<Aposta, Integer> {
     boolean existsByUsuarioCodusuario(Integer codusuario);
 
     @Query(value = "{ 'itens.opcao': ?0 }", exists = true)
-    // Verifica se alguma aposta possui item apontando para a opção informada
     boolean existsByItemOpcao(Integer codopcao);
 
     List<Aposta> findByStatusIgnoreCase(String status);

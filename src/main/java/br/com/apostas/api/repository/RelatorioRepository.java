@@ -16,10 +16,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Repositório para consultas analíticas via Aggregation Pipeline do MongoDB.
- * Os JOINs do SQL foram substituídos por estágios $lookup + $unwind e os GROUP BY por $group.
- */
 @org.springframework.stereotype.Repository
 @RequiredArgsConstructor
 public class RelatorioRepository {
@@ -28,7 +24,6 @@ public class RelatorioRepository {
 
     private final MongoTemplate mongoTemplate;
 
-    // Relatório 1: Histórico completo e detalhado de apostas por usuário
     public List<Map<String, Object>> historicoApostasUsuario(int codusuario) {
         List<Document> pipeline = List.of(
                 new Document("$match", new Document("usuario", codusuario)),
@@ -68,7 +63,6 @@ public class RelatorioRepository {
         return linhas;
     }
 
-    // Relatório 2: Volume financeiro total e ticket médio agrupado por competição
     public List<Map<String, Object>> volumeApostadoPorCompeticao() {
         List<Document> pipeline = List.of(
                 new Document("$unwind", "$itens"),
@@ -78,11 +72,8 @@ public class RelatorioRepository {
                 new Document("$unwind", "$mercado"),
                 lookup("evento_esportivo", "mercado.evento", "evento"),
                 new Document("$unwind", "$evento"),
-                // 1º agrupamento: uma linha por (competição, aposta), para que uma aposta com
-                // vários itens na mesma competição não tenha o valor somado mais de uma vez
                 new Document("$group", new Document("_id", new Document("competicao", "$evento.competicao").append("aposta", "$_id"))
                         .append("valor", new Document("$first", "$valor"))),
-                // 2º agrupamento: por competição, já com cada aposta contada uma única vez
                 new Document("$group", new Document("_id", "$_id.competicao")
                         .append("total_apostas", new Document("$sum", 1))
                         .append("volume_total", new Document("$sum", "$valor"))
@@ -108,10 +99,8 @@ public class RelatorioRepository {
         return linhas;
     }
 
-    // Relatório 3: Desempenho e contagem de eventos por competidor
     public List<Map<String, Object>> participacaoCompetidores() {
         List<Document> pipeline = List.of(
-                // Eventos cujo array 'competidores' contém o _id do competidor (equivalente ao LEFT JOIN)
                 lookup("evento_esportivo", "_id", "competidores", "eventos"),
                 new Document("$project", new Document("nome", 1).append("tipo", 1)
                         .append("total_participacoes", new Document("$size", "$eventos"))
@@ -136,7 +125,6 @@ public class RelatorioRepository {
         return linhas;
     }
 
-    // Relatório 4: Análise estatística de odds (média, mínima, máxima) por mercado
     public List<Map<String, Object>> oddMediaPorEsporteMercado() {
         List<Document> pipeline = List.of(
                 lookup("mercado", "mercado", "merc"),
@@ -170,7 +158,6 @@ public class RelatorioRepository {
         return linhas;
     }
 
-    // Relatório 5: Ranking de lucro/prejuízo dos usuários considerando apostas liquidadas
     public List<Map<String, Object>> rankingLucroUsuarios() {
         Document ganha = new Document("$eq", List.of("$status", "GANHA"));
         List<Document> pipeline = List.of(
@@ -208,7 +195,6 @@ public class RelatorioRepository {
         return mongoTemplate.getCollection(colecao).aggregate(pipeline).into(new ArrayList<>());
     }
 
-    // Estágio $lookup que busca na coleção estrangeira pelo _id referenciado
     private static Document lookup(String colecao, String campoLocal, String alias) {
         return lookup(colecao, campoLocal, "_id", alias);
     }
@@ -220,7 +206,6 @@ public class RelatorioRepository {
                 .append("as", alias));
     }
 
-    // Conta os eventos do array '$eventos' com o status informado (equivalente ao COUNT(CASE WHEN ...))
     private static Document contarPorStatus(String status) {
         return new Document("$size", new Document("$filter", new Document("input", "$eventos")
                 .append("as", "e")

@@ -11,9 +11,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Documento de domínio mapeado para a coleção 'evento_esportivo' do MongoDB.
- */
 @Document(collection = "evento_esportivo")
 @Data
 @NoArgsConstructor
@@ -22,7 +19,6 @@ import java.util.List;
 public class EventoEsportivo {
 
     @Id
-    // Chave primária (_id) da partida
     private Integer codevento;
 
     private String descricao;
@@ -37,11 +33,9 @@ public class EventoEsportivo {
 
     @NotNull(message = "A competicao e obrigatoria")
     @DocumentReference
-    // Referência ao torneio ao qual o evento pertence (armazena apenas o _id)
     private Competicao competicao;
 
     @DocumentReference
     @Builder.Default
-    // Participantes do evento: substitui a tabela associativa N:N 'participacao' por um array de _ids
     private List<Competidor> competidores = new ArrayList<>();
 }

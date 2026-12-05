@@ -10,9 +10,6 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Camada de serviço responsável pelas validações cadastrais e regras de negócio de usuários.
- */
 @Service
 @RequiredArgsConstructor
 public class UsuarioService {
@@ -38,7 +35,6 @@ public class UsuarioService {
                 .orElseThrow(() -> new RegistroNaoEncontradoException("Usuario com ID " + id + " nao encontrado."));
     }
 
-    // Valida duplicidade de e-mail e cadastra novo apostador com status ATIVO
     public Usuario criar(Usuario usuario) {
 
         if (usuarioRepository.existsByEmailIgnoreCase(usuario.getEmail())) {
@@ -51,7 +47,6 @@ public class UsuarioService {
         return usuarioRepository.save(usuario);
     }
 
-    // Atualiza os dados cadastrais do usuário com validações de unicidade
     public Usuario atualizar(Integer id, Usuario dadosNovos) {
         Usuario existente = buscarPorId(id);
 
@@ -76,7 +71,6 @@ public class UsuarioService {
 
     public void deletar(Integer id) {
         Usuario existente = buscarPorId(id);
-        // O MongoDB não possui chaves estrangeiras: a integridade referencial é garantida pela aplicação
         if (apostaRepository.existsByUsuarioCodusuario(id)) {
             throw new IllegalStateException("Nao e possivel excluir o usuario '" + existente.getNome() + "' pois existem apostas vinculadas a ele.");
         }

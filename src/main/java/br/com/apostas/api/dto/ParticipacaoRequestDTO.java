@@ -3,9 +3,6 @@ package br.com.apostas.api.dto;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
-/**
- * DTO para vincular um competidor a um evento esportivo (relação N:N).
- */
 @Data
 public class ParticipacaoRequestDTO {
 

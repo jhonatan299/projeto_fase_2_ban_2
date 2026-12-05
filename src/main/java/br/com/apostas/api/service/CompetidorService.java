@@ -9,9 +9,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-/**
- * Camada de serviço responsável pelo cadastro e validações de competidores.
- */
 @Service
 @RequiredArgsConstructor
 public class CompetidorService {
@@ -45,7 +42,6 @@ public class CompetidorService {
 
     public void deletar(Integer id) {
         Competidor competidor = buscarPorId(id);
-        // O MongoDB não possui chaves estrangeiras: a integridade referencial é garantida pela aplicação
         if (eventoRepository.existsByCompetidor(id)) {
             throw new IllegalStateException("Nao e possivel excluir o competidor '" + competidor.getNome() + "' pois ele participa de eventos cadastrados.");
         }

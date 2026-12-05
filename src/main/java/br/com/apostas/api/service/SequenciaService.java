@@ -9,10 +9,6 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
 
-/**
- * Gera chaves inteiras auto-incrementadas (equivalente às SEQUENCES do PostgreSQL).
- * Cada coleção possui um documento na coleção 'contadores': { _id: "<colecao>", seq: <ultimo valor> }.
- */
 @Service
 @RequiredArgsConstructor
 public class SequenciaService {
@@ -21,7 +17,6 @@ public class SequenciaService {
 
     private final MongoTemplate mongoTemplate;
 
-    // Incrementa o contador de forma atômica ($inc + findAndModify) e devolve o novo valor
     public Integer proximoId(String nomeSequencia) {
         Document contador = mongoTemplate.findAndModify(
                 Query.query(Criteria.where("_id").is(nomeSequencia)),

@@ -6,9 +6,6 @@ import org.springframework.stereotype.Component;
 
 import java.util.Scanner;
 
-/**
- * Controlador do menu principal interativo da aplicação console (CLI).
- */
 @Component
 @RequiredArgsConstructor
 public class MainMenuCLI {
@@ -25,7 +22,6 @@ public class MainMenuCLI {
     private final EfetuarApostaCLI efetuarApostaCLI;
     private final RelatorioCLI relatorioCLI;
 
-    // Exibe as opções interativas no console e processa a entrada do usuário
     public void iniciar() {
         Scanner scanner = new Scanner(System.in);
         int opcao = -1;

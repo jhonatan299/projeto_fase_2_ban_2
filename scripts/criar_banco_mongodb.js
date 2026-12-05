@@ -1,31 +1,15 @@
-// =====================================================================================
-//  Projeto Fase 2 - Banco de Dados NoSQL (MongoDB)
-//  Script de criacao do banco 'apostas_esportivas': colecoes, validacoes ($jsonSchema),
-//  indices, contadores de chave e carga inicial (mesmos dados do backup da Fase 1).
-//
-//  Execucao:  mongosh --file scripts/criar_banco_mongodb.js
-//  ATENCAO:   o script APAGA e recria o banco 'apostas_esportivas'.
-// =====================================================================================
-
 const banco = db.getSiblingDB("apostas_esportivas");
 banco.dropDatabase();
 
-// ---------- Funcoes auxiliares ----------
 const int = (n) => NumberInt(n);
 const dec = (v) => NumberDecimal(v);
-// Data/hora no fuso local da maquina (mesma conversao usada pelo Spring para LocalDateTime/LocalDate)
 const data = (texto) => new Date(texto.replace(" ", "T"));
 
-// Valores permitidos (equivalentes as CHECK constraints da Fase 1)
 const STATUS_APOSTA = ["PENDENTE", "GANHA", "PERDIDA", "CANCELADA"];
 const STATUS_USUARIO = ["ATIVO", "BLOQUEADO", "INATIVO"];
 const STATUS_EVENTO = ["AGENDADO", "AO_VIVO", "FINALIZADO", "CANCELADO"];
 const STATUS_MERCADO = ["ABERTO", "SUSPENSO", "FECHADO"];
 const TIPO_COMPETIDOR = ["TIME", "INDIVIDUAL"];
-
-// =====================================================================================
-//  1. CRIACAO DAS COLECOES COM VALIDACAO DE ESQUEMA
-// =====================================================================================
 
 banco.createCollection("usuario", {
   validator: { $jsonSchema: {
@@ -158,12 +142,7 @@ banco.createCollection("aposta", {
   } }
 });
 
-// Colecao de contadores que substitui as SEQUENCES do PostgreSQL
 banco.createCollection("contadores");
-
-// =====================================================================================
-//  2. INDICES (unicidade e consultas pelas referencias)
-// =====================================================================================
 
 banco.usuario.createIndex({ email: 1 }, { unique: true, name: "uk_usuario_email" });
 banco.esporte.createIndex({ nome: 1 }, { unique: true, name: "uk_esporte_nome" });
@@ -174,10 +153,6 @@ banco.mercado.createIndex({ evento: 1 }, { name: "idx_mercado_evento" });
 banco.opcao_aposta.createIndex({ mercado: 1 }, { name: "idx_opcao_mercado" });
 banco.aposta.createIndex({ usuario: 1 }, { name: "idx_aposta_usuario" });
 banco.aposta.createIndex({ "itens.opcao": 1 }, { name: "idx_item_aposta_opcao" });
-
-// =====================================================================================
-//  3. CARGA INICIAL DE DADOS
-// =====================================================================================
 
 banco.usuario.insertMany([
   [1, "Carlos Silva", "carlos.silva@email.com", "$2b$10$hashfake1", "2026-08-01 10:00:00", "ATIVO"],
@@ -239,7 +214,6 @@ banco.competidor.insertMany([
   [29, "Springboks", "TIME"], [30, "Barcelona", "TIME"]
 ].map(([id, nome, tipo]) => ({ _id: int(id), nome, tipo })));
 
-// A tabela associativa 'participacao' da Fase 1 virou o array embutido 'competidores'
 banco.evento_esportivo.insertMany([
   [1, "2026-10-15 16:00:00", "AGENDADO", 1, "Rodada 26 - Flamengo x Palmeiras", [1, 2]],
   [2, "2026-09-13 18:30:00", "FINALIZADO", 1, "Rodada 25 - Corinthians x Sao Paulo", [3, 4]],
@@ -318,7 +292,6 @@ banco.opcao_aposta.insertMany([
 ].map(([id, resultado, odd, descricao, mercado]) =>
   ({ _id: int(id), resultado, odd: dec(odd), descricao, mercado: int(mercado) })));
 
-// A tabela 'item_aposta' da Fase 1 virou o array embutido 'itens' de cada aposta
 const item = (coditem, odd, resultado, opcao) =>
   ({ coditem: int(coditem), oddcadastrada: dec(odd), resultado, opcao: int(opcao) });
 
@@ -337,10 +310,6 @@ banco.aposta.insertMany([
   if (retorno !== null) doc.valorRetorno = dec(retorno);
   return doc;
 }));
-
-// =====================================================================================
-//  4. CONTADORES (ultimo _id usado em cada colecao, como os valores das SEQUENCES)
-// =====================================================================================
 
 const maiorId = (colecao) => {
   const ultimo = banco.getCollection(colecao).find({}, { _id: 1 }).sort({ _id: -1 }).limit(1).toArray()[0];
@@ -363,9 +332,6 @@ banco.contadores.insertMany([
   { _id: "item_aposta", seq: int(maiorItem ? maiorItem.max : 0) }
 ]);
 
-// =====================================================================================
-//  Resumo
-// =====================================================================================
 print("Banco 'apostas_esportivas' criado com sucesso:");
 banco.getCollectionNames().sort().forEach((c) =>
   print("  - " + c + ": " + banco.getCollection(c).countDocuments() + " documento(s)"));

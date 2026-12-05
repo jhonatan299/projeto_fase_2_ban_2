@@ -10,9 +10,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-/**
- * Camada de serviço responsável pelos mercados de aposta vinculados aos eventos.
- */
 @Service
 @RequiredArgsConstructor
 public class MercadoService {
@@ -60,7 +57,6 @@ public class MercadoService {
 
     public void deletar(Integer id) {
         Mercado mercado = buscarPorId(id);
-        // O MongoDB não possui chaves estrangeiras: a integridade referencial é garantida pela aplicação
         if (opcaoRepository.existsByMercadoCodmercado(id)) {
             throw new IllegalStateException("Nao e possivel excluir o mercado '" + mercado.getTipo() + "' pois existem opcoes de aposta vinculadas a ele.");
         }

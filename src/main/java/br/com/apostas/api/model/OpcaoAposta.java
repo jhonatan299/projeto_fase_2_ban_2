@@ -12,9 +12,6 @@ import org.springframework.data.mongodb.core.mapping.FieldType;
 
 import java.math.BigDecimal;
 
-/**
- * Documento que mapeia as cotações/odds possíveis de um mercado (coleção 'opcao_aposta').
- */
 @Document(collection = "opcao_aposta")
 @Data
 @NoArgsConstructor
@@ -23,7 +20,6 @@ import java.math.BigDecimal;
 public class OpcaoAposta {
 
     @Id
-    // Chave primária (_id) da cotação
     private Integer codopcao;
 
     @NotBlank(message = "O resultado/palpite e obrigatorio")
@@ -38,6 +34,5 @@ public class OpcaoAposta {
 
     @NotNull(message = "O mercado e obrigatorio")
     @DocumentReference
-    // Referência ao mercado pai da opção (armazena apenas o _id)
     private Mercado mercado;
 }

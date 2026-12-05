@@ -9,9 +9,6 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
 
-/**
- * Documento de domínio mapeado para a coleção 'usuario' do MongoDB.
- */
 @Document(collection = "usuario")
 @Data
 @NoArgsConstructor
@@ -20,7 +17,6 @@ import java.time.LocalDateTime;
 public class Usuario {
 
     @Id
-    // Chave primária (_id) gerada pela coleção 'contadores'
     private Integer codusuario;
 
     @NotBlank(message = "O nome e obrigatorio")
@@ -29,7 +25,6 @@ public class Usuario {
 
     @NotBlank(message = "O email e obrigatorio")
     @Email(message = "Email invalido")
-    // Índice único criado pelo script do banco
     private String email;
 
     private String senha;
@@ -38,10 +33,8 @@ public class Usuario {
     private LocalDateTime dataCadastro = LocalDateTime.now();
 
     @Builder.Default
-    // Status cadastral (ATIVO, BLOQUEADO, INATIVO)
     private String status = "ATIVO";
 
-    // Valida se o usuário está ativo para efetuar apostas
     public boolean isAtivo() {
         return "ATIVO".equalsIgnoreCase(this.status);
     }

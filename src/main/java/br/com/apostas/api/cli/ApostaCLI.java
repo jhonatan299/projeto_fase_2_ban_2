@@ -12,9 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Interface de console para consultas e listagens de bilhetes de aposta.
- */
 @Component
 @RequiredArgsConstructor
 public class ApostaCLI {
@@ -23,7 +20,6 @@ public class ApostaCLI {
 
     private final ApostaService apostaService;
 
-    // Exibe as opções interativas no console e processa a entrada do usuário
     public void exibirMenu(Scanner scanner) {
         int opcao = -1;
         do {

@@ -4,9 +4,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 
-/**
- * DTO para recebimento do resultado e liquidação de uma aposta (GANHA ou PERDIDA).
- */
 @Data
 public class LiquidarApostaDTO {
 
