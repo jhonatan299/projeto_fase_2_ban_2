@@ -5,16 +5,6 @@ Aplicacao desenvolvida com **Spring Boot 3**, **Spring Data MongoDB** e **Lombok
 
 ---
 
-## Arquivos de Entrega
-
-| Item | Arquivo |
-|------|---------|
-| (a) Codigo-fonte da aplicacao | `src/main/java/br/com/apostas/api/` |
-| (b) Script de criacao do banco | `scripts/criar_banco_mongodb.js` |
-| (c) Instrucoes de compilacao e execucao | este arquivo (`README.md`) |
-
----
-
 ## Como Compilar e Executar
 
 ### 1. Pre-requisitos
